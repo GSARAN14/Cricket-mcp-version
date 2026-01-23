@@ -15,7 +15,8 @@ import {
   BookOpen, 
   Image as ImageIcon, 
   MessageSquare,
-  ExternalLink
+  ExternalLink,
+  Map as MapIcon
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -40,6 +41,7 @@ const TournamentQuickLinks = () => {
     { label: "Rules & Guidelines", path: "/rules", icon: BookOpen, color: "text-purple-600", bg: "bg-purple-100", border: "group-hover:border-purple-500/50" },
     { label: "Gallery", path: "/gallery", icon: ImageIcon, color: "text-pink-600", bg: "bg-pink-100", border: "group-hover:border-pink-500/50" },
     { label: "Feedback", path: "/feedback", icon: MessageSquare, color: "text-fuchsia-600", bg: "bg-fuchsia-100", border: "group-hover:border-fuchsia-500/50" },
+    { label: "Tourist Spots", path: "/discover", icon: MapIcon, color: "text-teal-600", bg: "bg-teal-100", border: "group-hover:border-teal-500/50" },
   ];
 
   const organizerLinks = [

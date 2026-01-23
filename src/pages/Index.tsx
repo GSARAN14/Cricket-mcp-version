@@ -2,7 +2,7 @@ import AppLayout from "@/components/layout/AppLayout";
 import HeroBanner from "@/components/home/HeroBanner";
 import AboutSection from "@/components/home/AboutSection";
 
-import QuickActions from "@/components/home/QuickActions";
+
 import SpiritSection from "@/components/home/SpiritSection";
 import AnnouncementCard from "@/components/home/AnnouncementCard";
 
@@ -21,7 +21,7 @@ const Index = () => {
         <AboutSection />
         <TournamentQuickLinks />
         <TournamentStats />
-        <QuickActions />
+
         <SpiritSection />
         <AnnouncementCard />
       </div>

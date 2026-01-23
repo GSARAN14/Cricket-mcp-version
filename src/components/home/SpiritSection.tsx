@@ -45,10 +45,7 @@ const SpiritSection = () => {
                   title: "Professional Standards", 
                   text: "To ensure the highest level of competitive integrity, the tournament is technically supported by official umpires and scorers from the Tamil Nadu Cricket Association (TNCA). Their expertise guarantees that every match adheres to professional cricketing standards." 
                 },
-                { 
-                  title: "Cultural Exploration", 
-                  text: "Beyond the boundary, immerse yourself in the rich heritage of the Kongu region. We encourage teams to visit the majestic Ardhanareeswarar Temple, a beacon of ancient Dravidian architecture, and unwind at the scenic Kodiveri Dam, offering a perfect retreat into nature's tranquility." 
-                },
+
                 { 
                   title: "Quality Infrastructure", 
                   text: "Our grounds are equipped with professionally prepared matting wickets designed to offer a balanced contest between bat and ball. We exclusively utilize premium 4-piece cricket balls, specifically SF Yarker and SG, ensuring an international-quality gameplay experience." 
