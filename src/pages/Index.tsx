@@ -11,6 +11,7 @@ import TournamentQuickLinks from "@/components/home/TournamentQuickLinks";
 import TournamentStats from "@/components/home/TournamentStats";
 
 import HomeAuroraBackground from "@/components/home/HomeAuroraBackground";
+import ImportantContacts from "@/components/home/ImportantContacts";
 
 const Index = () => {
   return (
@@ -24,6 +25,7 @@ const Index = () => {
 
         <SpiritSection />
         <AnnouncementCard />
+        <ImportantContacts />
       </div>
     </AppLayout>
   );
