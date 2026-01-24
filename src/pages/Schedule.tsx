@@ -24,57 +24,28 @@ import { TEAM_POOLS } from "@/data/teamsData";
 
 const Schedule = () => {
   // Data State
-  const [scheduleMatches, setScheduleMatches] = useState<any[]>(() => {
-    const saved = localStorage.getItem('schedule_matches_v2');
-    return saved ? JSON.parse(saved) : upcomingMatches;
-  });
+  const { matches, teams } = useData();
 
-  // Edit State
-  const [editingId, setEditingId] = useState<number | string | null>(null);
-  const [editForm, setEditForm] = useState<any>({});
+  // Map Backend Matches to View Format
+  const scheduleMatches = matches.map(match => {
+    const team1Data = teams.find(t => t.id === match.teamA);
+    const team2Data = teams.find(t => t.id === match.teamB);
+
+    return {
+      id: match.id,
+      matchNumber: match.matchNumber,
+      date: match.date, // Format date if needed, assuming ISO or consistent string
+      venue: match.venue,
+      team1: team1Data ? team1Data.name : "Unknown Team",
+      team2: team2Data ? team2Data.name : "Unknown Team",
+      session: "Morning", // Default or drive from time
+      time: match.time,
+      winner: match.result ? (match.result.includes(team1Data?.name || "") ? team1Data?.name : team2Data?.name) : null // logical guess
+    };
+  });
 
   // Check admin status
   const isAdmin = localStorage.getItem("isAdmin") === "true";
-
-  // Persistence
-  useEffect(() => {
-    localStorage.setItem('schedule_matches_v2', JSON.stringify(scheduleMatches));
-  }, [scheduleMatches]);
-
-  // CRUD Actions
-  const handleAddNew = () => {
-    const newId = scheduleMatches.length + 1;
-    const newMatch = {
-      id: newId,
-      team1: "Team 1",
-      team2: "Team 2",
-      date: "Date",
-      venue: "Venue"
-    };
-    setScheduleMatches([...scheduleMatches, newMatch]);
-    setEditingId(newId);
-    setEditForm(newMatch);
-  };
-
-  const handleDelete = (id: number | string) => {
-    if (window.confirm("Are you sure you want to delete this match?")) {
-      setScheduleMatches(scheduleMatches.filter((m: any) => m.id !== id));
-    }
-  };
-
-  const handleStartEdit = (match: any) => {
-    setEditingId(match.id);
-    setEditForm(match);
-  };
-
-  const handleSaveEdit = () => {
-    setScheduleMatches(scheduleMatches.map((m: any) => m.id === editingId ? editForm : m));
-    setEditingId(null);
-  };
-
-  const handleCancelEdit = () => {
-    setEditingId(null);
-  };
 
   return (
     <AppLayout>
@@ -82,11 +53,7 @@ const Schedule = () => {
         <div className="flex justify-between items-center gap-2">
           <h1 className="text-2xl font-bold text-foreground">Match Schedule</h1>
           <div className="flex gap-2 items-center">
-            {isAdmin && (
-              <Button onClick={handleAddNew} className="gap-2">
-                <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Add Match</span>
-              </Button>
-            )}
+
           </div>
         </div>
 
@@ -98,111 +65,55 @@ const Schedule = () => {
           </TabsList>
 
           <TabsContent value="upcoming" className="space-y-4">
-            {scheduleMatches.map((match) => (
-              <div key={match.id} className="relative overflow-hidden rounded-xl glass-card border border-border/50 shadow-sm hover:shadow-md transition-all duration-300 group">
-                <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
+            {scheduleMatches.length === 0 ? (
+              <div className="text-center py-12 text-muted-foreground bg-muted/30 rounded-lg">
+                <FileText className="h-12 w-12 mx-auto mb-3 opacity-20" />
+                <p>No upcoming matches scheduled.</p>
+              </div>
+            ) : (
+              scheduleMatches.map((match) => (
+                <div key={match.id} className="relative overflow-hidden rounded-xl glass-card border border-border/50 shadow-sm hover:shadow-md transition-all duration-300 group">
+                  <div className="absolute top-0 left-0 w-1 h-full bg-primary" />
 
-                {/* Admin Actions */}
-                {isAdmin && editingId !== match.id && (
-                  <div className="absolute top-2 right-2 z-10 flex gap-2">
-                    <Button size="icon" variant="ghost" className="h-8 w-8 hover:bg-secondary/20" onClick={() => handleStartEdit(match)}>
-                      <Edit2 className="h-4 w-4 text-primary" />
-                    </Button>
-                    <Button size="icon" variant="ghost" className="h-8 w-8 hover:bg-destructive/20" onClick={() => handleDelete(match.id)}>
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
-                  </div>
-                )}
+                  {/* Admin Actions Removed */}
 
-                <div className="p-4 flex flex-col gap-4">
-                  {editingId === match.id ? (
-                    <div className="space-y-3 animate-in fade-in">
-                      <div className="grid grid-cols-2 gap-2">
-                        <Input
-                          value={editForm.id}
-                          onChange={(e) => setEditForm({ ...editForm, id: e.target.value })}
-                          placeholder="Match ID"
-                        />
-                        <Input
-                          value={editForm.date}
-                          onChange={(e) => setEditForm({ ...editForm, date: e.target.value })}
-                          placeholder="Date"
-                        />
-                      </div>
-                      <Input
-                        value={editForm.venue}
-                        onChange={(e) => setEditForm({ ...editForm, venue: e.target.value })}
-                        placeholder="Venue"
-                      />
-                      <div className="grid grid-cols-2 gap-2">
-                        <Input
-                          value={editForm.team1}
-                          onChange={(e) => setEditForm({ ...editForm, team1: e.target.value })}
-                          placeholder="Team 1"
-                        />
-                        <Input
-                          value={editForm.team2}
-                          onChange={(e) => setEditForm({ ...editForm, team2: e.target.value })}
-                          placeholder="Team 2"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-xs font-medium text-muted-foreground">Match Winner</label>
-                        <select
-                          value={editForm.winner || ""}
-                          onChange={(e) => setEditForm({ ...editForm, winner: e.target.value })}
-                          className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                          <option value="">Select Winner (Matches Pending)</option>
-                          <option value={editForm.team1}>{editForm.team1}</option>
-                          <option value={editForm.team2}>{editForm.team2}</option>
-                          <option value="Draw">Draw / No Result</option>
-                        </select>
-                      </div>
-                      <div className="flex justify-end gap-2 mt-4">
-                        <Button size="sm" variant="outline" onClick={handleCancelEdit}><X className="h-4 w-4 mr-1" /> Cancel</Button>
-                        <Button size="sm" onClick={handleSaveEdit}><Save className="h-4 w-4 mr-1" /> Save</Button>
+                  <div className="p-4 flex flex-col gap-4">
+                    <div className="flex justify-between items-center text-xs text-muted-foreground pr-16">
+                      <span className="font-bold text-primary">MATCH {match.matchNumber || match.id}</span>
+                      <div className="flex items-center gap-2">
+                        <span>{match.date}</span>
+                        <span>•</span>
+                        <span>{match.venue}</span>
                       </div>
                     </div>
-                  ) : (
-                    <>
-                      <div className="flex justify-between items-center text-xs text-muted-foreground pr-16">
-                        <span className="font-bold text-primary">MATCH {match.id}</span>
-                        <div className="flex items-center gap-2">
-                          <span>{match.date}</span>
-                          <span>•</span>
-                          <span>{match.venue}</span>
+
+                    <div className="flex flex-col gap-3">
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-lg shadow-inner">🏏</div>
+                          <span className="font-bold text-foreground">
+                            {match.team1}
+                            {TEAM_POOLS[match.team1] && <span className="text-muted-foreground font-normal text-xs ml-1">({TEAM_POOLS[match.team1]})</span>}
+                          </span>
                         </div>
+                        <span className="font-mono font-bold text-muted-foreground">-</span>
                       </div>
 
-                      <div className="flex flex-col gap-3">
-                        <div className="flex justify-between items-center">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-lg shadow-inner">🏏</div>
-                            <span className="font-bold text-foreground">
-                              {match.team1}
-                              {TEAM_POOLS[match.team1] && <span className="text-muted-foreground font-normal text-xs ml-1">({TEAM_POOLS[match.team1]})</span>}
-                            </span>
-                          </div>
-                          <span className="font-mono font-bold text-muted-foreground">-</span>
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-lg shadow-inner">🏏</div>
+                          <span className="font-bold text-foreground">
+                            {match.team2}
+                            {TEAM_POOLS[match.team2] && <span className="text-muted-foreground font-normal text-xs ml-1">({TEAM_POOLS[match.team2]})</span>}
+                          </span>
                         </div>
-
-                        <div className="flex justify-between items-center">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-lg shadow-inner">🏏</div>
-                            <span className="font-bold text-foreground">
-                              {match.team2}
-                              {TEAM_POOLS[match.team2] && <span className="text-muted-foreground font-normal text-xs ml-1">({TEAM_POOLS[match.team2]})</span>}
-                            </span>
-                          </div>
-                          <span className="font-mono font-bold text-muted-foreground">-</span>
-                        </div>
+                        <span className="font-mono font-bold text-muted-foreground">-</span>
                       </div>
-                    </>
-                  )}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))
+            )}
           </TabsContent>
 
           <TabsContent value="match-time" className="space-y-3">

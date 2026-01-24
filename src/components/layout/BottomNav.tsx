@@ -1,4 +1,4 @@
-import { Home, Calendar, MapPin, Users, MoreHorizontal } from "lucide-react";
+import { Home, Calendar, MapPin, MoreHorizontal, Phone } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
@@ -7,7 +7,7 @@ const navItems = [
   { icon: Home, label: "Home", path: "/" },
   { icon: Calendar, label: "Schedule", path: "/schedule" },
   { icon: MapPin, label: "Venue", path: "/venue" },
-  { icon: Users, label: "Teams", path: "/teams" },
+  { icon: Phone, label: "Contact", path: "/contacts" },
   { icon: MoreHorizontal, label: "More", path: "/more" },
 ];
 
@@ -39,7 +39,7 @@ const BottomNav = () => {
               )}
               <item.icon className={cn("h-6 w-6 z-10", isActive && "fill-current")} strokeWidth={isActive ? 2.5 : 2} />
               <span className={cn("text-[10px] font-medium z-10", isActive ? "font-semibold" : "")}>{item.label}</span>
-              
+
               {isActive && (
                 <div className="absolute inset-0 bg-primary/5 rounded-xl -z-10" />
               )}

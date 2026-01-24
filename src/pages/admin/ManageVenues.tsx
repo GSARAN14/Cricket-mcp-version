@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
 export default function ManageVenues() {
-    const { venues, setVenues } = useData();
+    const { venues, addVenue, deleteVenue } = useData();
     const navigate = useNavigate();
     const [isAdding, setIsAdding] = useState(false);
 
@@ -21,27 +21,24 @@ export default function ManageVenues() {
         mapLink: ''
     });
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         const newVenue = {
-            id: `v${Date.now()}`,
             name: formData.name,
             address: formData.address,
-            image: formData.image || 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&q=80',
-            mapLink: formData.mapLink || 'https://maps.google.com',
-            facilities: [],
-            rules: []
+            image: formData.image,
+            mapLink: formData.mapLink
         };
-        setVenues([...venues, newVenue]);
+
+        await addVenue(newVenue);
+
         setIsAdding(false);
         setFormData({ name: '', address: '', image: '', mapLink: '' });
-        toast.success("Venue added successfully");
     };
 
-    const handleDelete = (id: string) => {
+    const handleDelete = async (id: number | string) => { // Updated ID type
         if (confirm('Are you sure you want to delete this venue?')) {
-            setVenues(venues.filter(v => v.id !== id));
-            toast.success("Venue deleted");
+            await deleteVenue(id);
         }
     };
 

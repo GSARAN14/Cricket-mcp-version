@@ -10,7 +10,6 @@ const menuItems = [
   { label: "Match Schedule", path: "/schedule" },
   { label: "Results & Points", path: "/results" },
   { label: "Venue & Ground", path: "/venue" },
-  { label: "Teams", path: "/teams" },
   { label: "Accommodation", path: "/accommodation" },
   { label: "Food & Dining", path: "/food" },
   { label: "Transport", path: "/transport" },
@@ -31,7 +30,7 @@ const Header = () => {
       className="sticky top-0 z-40 glass w-full flex flex-col"
     >
       <div className="flex items-center justify-between px-3 md:px-4 py-2 md:py-3 max-w-7xl mx-auto relative h-14 md:h-20 w-full">
-        
+
         {/* Left Side: Mobile Menu Trigger */}
         <div className="flex items-center z-50">
           <Sheet>
@@ -82,14 +81,14 @@ const Header = () => {
 
         {/* Center: Title (Absolute) */}
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-40 w-full pointer-events-none md:pointer-events-auto flex justify-center px-12">
-             <Link to="/" className="text-center group pointer-events-auto w-full">
-              <h1 className="text-xs md:text-lg font-bold font-serif text-primary tracking-tight leading-tight md:leading-normal uppercase">
-                South Zone Inter-University
-                <span className="block text-[10px] md:text-xs font-sans font-normal text-muted-foreground tracking-wider group-hover:text-accent transition-colors">
-                  Cricket Women Tournament - 2026
-                </span>
-              </h1>
-            </Link>
+          <Link to="/" className="text-center group pointer-events-auto w-full">
+            <h1 className="text-xs md:text-lg font-bold font-serif text-primary tracking-tight leading-tight md:leading-normal uppercase">
+              South Zone Inter-University
+              <span className="block text-[10px] md:text-xs font-sans font-normal text-muted-foreground tracking-wider group-hover:text-accent transition-colors">
+                Cricket Women Tournament - 2026
+              </span>
+            </h1>
+          </Link>
         </div>
 
         {/* Right Side: Logos (Desktop Only) & Bell */}
@@ -101,7 +100,7 @@ const Header = () => {
             <img src="/logos/gemini.png" alt="Gemini" className="h-10 w-auto object-contain" />
             <img src="/logos/banner.webp" alt="Banner" className="h-10 w-auto object-contain" />
           </div>
-          
+
           <div className="h-8 w-px bg-border/40 hidden md:block" />
 
           <Link to="/notifications">
@@ -112,14 +111,14 @@ const Header = () => {
           </Link>
         </div>
       </div>
-      
+
       {/* Mobile-Only Bottom Row for Logos */}
       <div className="md:hidden flex items-center justify-center gap-3 py-1.5 border-t border-border/40 bg-background/20 backdrop-blur-sm">
-         <img src="/logos/ksrct_logo.png" alt="KSRCT" className="h-6 w-auto object-contain" />
-         <img src="/logos/anna.png" alt="Anna Univ" className="h-6 w-auto object-contain" />
-         <img src="/logos/ausb.png" alt="AUSB" className="h-6 w-auto object-contain" />
-         <img src="/logos/gemini.png" alt="Gemini" className="h-6 w-auto object-contain" />
-         <img src="/logos/banner.webp" alt="Banner" className="h-6 w-auto object-contain" />
+        <img src="/logos/ksrct_logo.png" alt="KSRCT" className="h-6 w-auto object-contain" />
+        <img src="/logos/anna.png" alt="Anna Univ" className="h-6 w-auto object-contain" />
+        <img src="/logos/ausb.png" alt="AUSB" className="h-6 w-auto object-contain" />
+        <img src="/logos/gemini.png" alt="Gemini" className="h-6 w-auto object-contain" />
+        <img src="/logos/banner.webp" alt="Banner" className="h-6 w-auto object-contain" />
       </div>
     </motion.header>
   );

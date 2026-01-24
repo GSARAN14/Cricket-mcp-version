@@ -1,25 +1,26 @@
 import { useState } from "react";
-import { useAnnouncements } from "@/hooks/useAnnouncements";
+import { useData } from "@/context/DataContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Trash2, Megaphone, Plus } from "lucide-react";
 import { toast } from "sonner";
+import { Label } from "@/components/ui/label";
 
 export default function ManageAnnouncements() {
-    const { announcements, addAnnouncement, deleteAnnouncement } = useAnnouncements();
+    const { announcements, addAnnouncement, deleteAnnouncement } = useData();
     const [title, setTitle] = useState("");
     const [message, setMessage] = useState("");
     const [type, setType] = useState<"info" | "important" | "update">("info");
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!title || !message) {
             toast.error("Title and message are required");
             return;
         }
-        addAnnouncement({ title, message, type });
+        await addAnnouncement({ title, message, type });
         setTitle("");
         setMessage("");
         toast.success("Announcement posted!");
@@ -86,7 +87,7 @@ export default function ManageAnnouncements() {
                     {announcements.map((ann) => (
                         <Card key={ann.id} className="relative overflow-hidden">
                             <div className={`absolute left-0 top-0 bottom-0 w-1 ${ann.type === 'important' ? 'bg-red-500' :
-                                    ann.type === 'update' ? 'bg-blue-500' : 'bg-green-500'
+                                ann.type === 'update' ? 'bg-blue-500' : 'bg-green-500'
                                 }`} />
                             <CardContent className="pt-6">
                                 <div className="flex justify-between items-start">
@@ -126,5 +127,4 @@ export default function ManageAnnouncements() {
     );
 }
 
-// Add simple Label component inline or import if forgotten, assuming import from ui/label
-import { Label } from "@/components/ui/label";
+

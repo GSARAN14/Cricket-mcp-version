@@ -9,13 +9,8 @@ import { MATCHES as FALLBACK_MATCHES, SESSIONS } from "@/data/scheduleData";
 import { TEAM_POOLS } from "@/data/teamsData";
 
 const MatchTimeView = ({ scheduleMatches }: { scheduleMatches?: any[] }) => {
-    // Load matches from localStorage or fallback if prop is not provided
-    const [localMatches, setLocalMatches] = useState<any[]>(() => {
-        const saved = localStorage.getItem('schedule_matches_v2');
-        return saved ? JSON.parse(saved) : FALLBACK_MATCHES;
-    });
-
-    const allMatches = scheduleMatches || localMatches;
+    // Load matches from props, default to empty array if undefined
+    const allMatches = scheduleMatches || [];
 
     // Recursive function to resolve team name if it's a "Winner of Match X"
     const resolveTeamName = (teamName: string): string => {

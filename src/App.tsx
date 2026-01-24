@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useEffect } from "react";
+import ScrollToTop from "./components/ScrollToTop";
 import Index from "./pages/Index";
 import MatchDetails from "./pages/MatchDetails";
 import AnnaUniversity from "./pages/AnnaUniversity";
@@ -50,7 +51,7 @@ const App = () => {
           label: "Join Now",
           onClick: () => window.open("https://chat.whatsapp.com/your-group-invite-link", "_blank"),
         },
-        duration: 10000, 
+        duration: 10000,
       });
     }, 2000);
 
@@ -59,53 +60,54 @@ const App = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <DataProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/schedule" element={<Schedule />} />
-            <Route path="/venue" element={<Venue />} />
-            <Route path="/teams" element={<Teams />} />
-            <Route path="/results" element={<Results />} />
-            <Route path="/discover" element={<Discover />} />
-            <Route path="/accommodation" element={<Accommodation />} />
-            <Route path="/food" element={<Food />} />
-            <Route path="/transport" element={<Transport />} />
-            <Route path="/contacts" element={<Contacts />} />
-            <Route path="/emergency" element={<Emergency />} />
-            <Route path="/rules" element={<Rules />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/feedback" element={<Feedback />} />
-            <Route path="/notifications" element={<Notifications />} />
+      <TooltipProvider>
+        <DataProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <ScrollToTop />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/schedule" element={<Schedule />} />
+              <Route path="/venue" element={<Venue />} />
+              <Route path="/teams" element={<Teams />} />
+              <Route path="/results" element={<Results />} />
+              <Route path="/discover" element={<Discover />} />
+              <Route path="/accommodation" element={<Accommodation />} />
+              <Route path="/food" element={<Food />} />
+              <Route path="/transport" element={<Transport />} />
+              <Route path="/contacts" element={<Contacts />} />
+              <Route path="/emergency" element={<Emergency />} />
+              <Route path="/rules" element={<Rules />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/feedback" element={<Feedback />} />
+              <Route path="/notifications" element={<Notifications />} />
 
-            <Route path="/committee" element={<Committee />} />
-            <Route path="/more" element={<More />} />
-            <Route path="/anna-university" element={<AnnaUniversity />} />
-            <Route path="/ksrct" element={<KsrctPage />} />
-            <Route path="/match/:id" element={<MatchDetails />} />
+              <Route path="/committee" element={<Committee />} />
+              <Route path="/more" element={<More />} />
+              <Route path="/anna-university" element={<AnnaUniversity />} />
+              <Route path="/ksrct" element={<KsrctPage />} />
+              <Route path="/match/:id" element={<MatchDetails />} />
 
-            {/* Admin Routes */}
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route path="dashboard" element={<AdminDashboard />} />
-              <Route path="matches" element={<AdminMatches />} />
-              <Route path="teams" element={<AdminTeams />} />
-              <Route path="venues" element={<AdminVenues />} />
-              <Route path="announcements" element={<AdminAnnouncements />} />
-              <Route path="gallery" element={<AdminGallery />} />
-              <Route path="quick-links" element={<AdminQuickLinks />} />
-              <Route path="feedback" element={<AdminFeedback />} />
-            </Route>
+              {/* Admin Routes */}
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="matches" element={<AdminMatches />} />
+                <Route path="teams" element={<AdminTeams />} />
+                <Route path="venues" element={<AdminVenues />} />
+                <Route path="announcements" element={<AdminAnnouncements />} />
+                <Route path="gallery" element={<AdminGallery />} />
+                <Route path="quick-links" element={<AdminQuickLinks />} />
+                <Route path="feedback" element={<AdminFeedback />} />
+              </Route>
 
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </DataProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </DataProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 };
 
